@@ -63,14 +63,14 @@ jobs:
 Steps that use a ready-made action:
 
 ```yaml
-      - uses: actions/checkout@v5          # copy the repository into the job's folder
+      - uses: actions/checkout@v7          # copy the repository into the job's folder
 
-      - uses: actions/upload-artifact@v4   # keep a file after the job ends
+      - uses: actions/upload-artifact@v7   # keep a file after the job ends
         with:
           name: arithmetic
           path: build/arithmetic
 
-      - uses: actions/download-artifact@v4 # get it back in a later job, into the folder build/
+      - uses: actions/download-artifact@v8 # get it back in a later job, into the folder build/
         with:
           name: arithmetic
           path: build
