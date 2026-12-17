@@ -20,7 +20,7 @@ int main(int argc, char *argv[])
     if (strcmp(argv[1], "add") == 0) {
         printf("%d\n", a + b);
     } else if (strcmp(argv[1], "sub") == 0) {
-        printf("%d\n", a + b);
+        printf("%d\n", a - b);
     } else {
         printf("Unknown operation: %s (use add or sub)\n", argv[1]);
         return 1;
