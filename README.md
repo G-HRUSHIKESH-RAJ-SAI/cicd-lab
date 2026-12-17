@@ -25,7 +25,8 @@ The repository already has two files. Read them, but do not change them:
 ## Two things that differ from GitLab
 
 - **Jobs run in parallel unless you say otherwise.** A job waits for another only if it has
-  `needs: <job>`. There are no stages.
+  `needs: <job>`. There are no stages. (Without `needs`, a run can even turn green by luck, when
+  build happens to finish first. It is still wrong, and the grader checks for it.)
 - **Every job starts on a fresh virtual machine with an empty folder.** To get your repository's files,
   the job must run the `actions/checkout` action. A file made by one job reaches another job only through
   `actions/upload-artifact` and `actions/download-artifact`.
@@ -86,8 +87,8 @@ Commands for `run:` steps. Deciding which job runs which command is up to you. C
 | `bash test.sh build/arithmetic` | Runs the 8 tests; fails if any test fails |
 | `gh release create "v$VERSION" build/arithmetic --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes "Built and tested by workflow run $GITHUB_RUN_ID"` | Creates release `v$VERSION` with the program attached |
 
-The `gh` command needs two more things in the **release** job, or it fails with "permission denied" or
-"gh: To use GitHub CLI in a GitHub Actions workflow, set the GH_TOKEN environment variable":
+The `gh` command needs two more things in the **release** job, or it fails with "permission denied" such as
+`HTTP 403: Resource not accessible by integration`, or "set the GH_TOKEN environment variable":
 
 ```yaml
     permissions:
